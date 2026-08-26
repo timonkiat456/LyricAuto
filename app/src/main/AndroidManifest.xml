@@ -16,12 +16,15 @@
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
 
-          <meta-data
-        android:name="androidx.car.app.minCarApiLevel"
-        android:value="1" />
+        <!-- Required: tells the Android Auto host the minimum Car App API level
+             this app supports. Without this, the host fails to bind and the
+             app silently never appears in the car's app list. -->
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="1" />
 
-        <service
         <!-- Entry point Android Auto binds to -->
+        <service
             android:name=".LyricsCarAppService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
