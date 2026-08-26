@@ -16,8 +16,12 @@
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
 
-        <!-- Entry point Android Auto binds to -->
+          <meta-data
+        android:name="androidx.car.app.minCarApiLevel"
+        android:value="1" />
+
         <service
+        <!-- Entry point Android Auto binds to -->
             android:name=".LyricsCarAppService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
